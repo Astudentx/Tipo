@@ -1,0 +1,2 @@
+﻿sample_name,predict_idx,predict_label,probability_有益菌,probability_致病菌,probability_普通微生物,probability_双角色菌,max_probability
+S111.fna,1,致病菌,0.0003784220898523927,0.962418258190155,0.03534671664237976,0.0018567192601040006,0.962418258190155

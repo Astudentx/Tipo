@@ -1,0 +1,29 @@
+{
+  "sample_name": "S111.fna",
+  "predicted_class_id": 1,
+  "predicted_class_label": "致病菌",
+  "top_probability": 0.962418258190155,
+  "runner_up_label": "普通微生物",
+  "runner_up_probability": 0.03534671664237976,
+  "top_two_margin": 0.9270715415477753,
+  "probability_sum": 1.0000001161824912,
+  "normalized_entropy": 0.12239339394164805,
+  "ranked_probabilities": [
+    {
+      "label": "致病菌",
+      "probability": 0.962418258190155
+    },
+    {
+      "label": "普通微生物",
+      "probability": 0.03534671664237976
+    },
+    {
+      "label": "双角色菌",
+      "probability": 0.0018567192601040006
+    },
+    {
+      "label": "有益菌",
+      "probability": 0.0003784220898523927
+    }
+  ]
+}

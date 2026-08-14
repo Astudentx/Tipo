@@ -1,30 +1,33 @@
 # Tipo
 
-[English](README_EN.md) | 中文
+English | [中文](README_CN.md)
 
-Tipo 是一个面向细菌功能类别识别的深度学习工具。程序基于基因组的 3–7-mer 频率特征，
-使用预训练 DCiPatho 模型将一个细菌基因组预测为以下四类之一：
+Tipo is a deep-learning tool for bacterial functional identification. It represents a
+genome using 3–7-mer frequency features and applies a pretrained DCiPatho model to
+assign the genome to one of four classes:
 
-| 类别编号 | 类别 |
+| Class ID | Class |
 | --- | --- |
-| 0 | 有益菌 |
-| 1 | 致病菌 |
-| 2 | 普通微生物 |
-| 3 | 双角色菌 |
+| 0 | Beneficial bacterium |
+| 1 | Bacterial pathogen |
+| 2 | Ordinary microorganism |
+| 3 | Dual-role bacterium |
 
-当前发布版本为 **V0.0.0**。预训练模型和 scaler 托管于
-[Zenodo（DOI: 10.5281/zenodo.21926671）](https://doi.org/10.5281/zenodo.21926671)，
-不直接存放在 GitHub 仓库中。
+The current software release is **V0.0.1**. The V0.0.0 pretrained model and scaler are hosted on
+[Zenodo (DOI: 10.5281/zenodo.21926671)](https://doi.org/10.5281/zenodo.21926671)
+and are intentionally excluded from the GitHub repository.
 
-## 工作流程
+## Workflow
 
-Tipo 将一个输入 `.fna` 文件视为一个基因组样本。文件内的全部 FASTA 记录（contig）
-会按照训练数据的历史处理方式拼接，然后生成一个 10,952 维 k-mer 特征向量，最终输出
-一行四分类结果。它不会把同一个基因组中的 contig 分别分类。
+Tipo treats one input `.fna` file as one genome sample. All FASTA records (contigs)
+in that file are concatenated, matching the historical preprocessing used to build
+the training data. Tipo then calculates one 10,952-dimensional k-mer vector and
+returns one four-class prediction. Contigs from the same genome are not classified
+independently.
 
-## 安装
+## Installation
 
-推荐使用 Python 3.10 和独立 Conda 环境：
+Python 3.10 in an isolated Conda environment is recommended:
 
 ```bash
 conda create -n Tipo python=3.10 -y
@@ -32,56 +35,60 @@ conda activate Tipo
 pip install -r requirements.txt
 ```
 
-PyTorch 的安装方式取决于 CPU/CUDA 环境，请按照
-[PyTorch 官方安装说明](https://pytorch.org/get-started/locally/)安装兼容版本。例如仅使用 CPU：
+Install a PyTorch build compatible with your CPU/CUDA environment by following the
+[official PyTorch instructions](https://pytorch.org/get-started/locally/). For a
+CPU-only installation, for example:
 
 ```bash
 pip install torch
 ```
 
-## 下载预训练资源
+## Download pretrained resources
 
-运行下载脚本，模型和 scaler 会保存到项目的 `result/` 目录。脚本会校验文件大小和 MD5：
+The downloader places the model and scaler in `result/` and verifies both file size
+and MD5 checksum:
 
 ```bash
 python download_models.py
 ```
 
-只查看文件清单：
+List the pinned resources without downloading them:
 
 ```bash
 python download_models.py --list
 ```
 
-也可以从 [Zenodo 记录](https://doi.org/10.5281/zenodo.21926671)手动下载以下文件到
-`result/`：
+Alternatively, download the following files manually from the
+[Zenodo record](https://doi.org/10.5281/zenodo.21926671) and place them in `result/`:
 
 ```text
 result/TiPo_fold_5_best_model.pt
 result/TiPo_fold_5_best_model.pt_scaler.pkl
 ```
 
-## 推理
+## Inference
 
-JSON 输出：
+Write JSON output:
 
 ```bash
 python pre.py -i S111.fna -o resultdata/resultdata.json
 ```
 
-CSV 四分类表格：
+Write a four-class CSV table:
 
 ```bash
 python pre.py -i S111.fna -o resultdata/resultdata.csv
 ```
 
-JSON 和 CSV 均包含样本名、预测编号、预测类别、四类 softmax 概率和最大概率。
-输出文件的父目录不存在时会自动创建。
+Both formats contain the sample name, predicted class ID and label, four softmax
+probabilities, and the maximum probability. Missing output directories are created
+automatically.
 
-## 训练
+## Training
 
-仓库保留了默认的五折交叉验证训练入口，但大型训练数组没有纳入 GitHub。训练前需要将
-以下文件放入 `data/`：
+The repository retains the default five-fold cross-validation training entry point,
+but the large training arrays are not distributed through GitHub. Place these files
+in `data/` before training:
 
 ```text
 data/pro_final.npy
@@ -90,37 +97,54 @@ data/no.npy
 data/pa_pro.npy
 ```
 
-随后运行：
+Then run:
 
 ```bash
 python main.py
 ```
 
-这些训练数组不属于 V0.0.0 Zenodo 推理资源。完整重训练还需要根据本机显存、运行时间和
-依赖版本进行验证。
+These training arrays are not part of the V0.0.0 Zenodo inference resources. A full
+retraining run still requires validation against the local GPU memory, runtime, and
+dependency versions.
 
-## 项目文件
+## Testing
 
-- `pre.py`：FNA 四分类推理入口。
-- `download_models.py`：Zenodo 模型和 scaler 下载、校验工具。
-- `cal.py`、`cal_utils.py`：3–7-mer 特征计算。
-- `network.py`、`BaseModel/`：DCiPatho 网络结构。
-- `main.py`、`trainer.py`、`tool.py`：训练和评估代码。
-- `ISSUES.md`：已知问题和旧版本差异。
-- `CHANGES.md`：按版本和日期维护的修改记录。
+The repository includes an end-to-end four-class regression test for `S111.fna`:
 
-## 引用与数据
+```bash
+python Test/run_s111_test.py
+python Test/analyze_s111_result.py
+```
 
-预训练资源：
+It verifies that an FNA containing two FASTA records produces one genome prediction,
+then checks the four probabilities, class mapping, and JSON/CSV outputs. See
+[Test/README.md](Test/README.md) for scripts, reference outputs, metrics, and
+the full test method.
+
+## Repository layout
+
+- `pre.py`: command-line FNA inference.
+- `download_models.py`: Zenodo model/scaler downloader and verifier.
+- `cal.py`, `cal_utils.py`: 3–7-mer feature calculation.
+- `network.py`, `BaseModel/`: DCiPatho model architecture.
+- `main.py`, `trainer.py`, `tool.py`: training and evaluation code.
+- `Test/`: S111 end-to-end test, analysis script, and reference outputs.
+- `ISSUES.md`: known issues and differences from the historical version.
+- `CHANGES.md`: dated, versioned change history.
+
+## Citation and data
+
+Pretrained resources:
 
 > Gao, M., Zhang, Y., Jiang, G. & Xu, W. TiPo: Pretrained Models and Inference
 > Resources for Bacterial Functional Identification. Zenodo, V0.0.0 (2026).
 > https://doi.org/10.5281/zenodo.21926671
 
-Zenodo 记录将资源许可标注为 GPL-3.0-or-later。
+The Zenodo record identifies the resource license as GPL-3.0-or-later.
 
-## 当前限制
+## Current limitations
 
-- scaler 由 scikit-learn 1.6.1 保存，建议使用相同版本。
-- `main.py` 中仍保留部分历史实验和解释性分析代码，尚未全面重构。
-- 类别编号来源及其他待处理事项见 [ISSUES.md](ISSUES.md)。
+- The scaler was serialized with scikit-learn 1.6.1; using the same version is recommended.
+- `main.py` retains historical experimental and interpretation functions that have not
+  yet been fully refactored.
+- See [ISSUES.md](ISSUES.md) for label provenance and other tracked items.

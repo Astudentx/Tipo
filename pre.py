@@ -60,7 +60,9 @@ def save_results(results, output_path):
             "max_probability",
         ]
         with open(output_path, "w", encoding="utf-8-sig", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=fieldnames)
+            writer = csv.DictWriter(
+                handle, fieldnames=fieldnames, lineterminator="\n"
+            )
             writer.writeheader()
             for result in results:
                 row = {
