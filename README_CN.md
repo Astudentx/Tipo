@@ -12,7 +12,7 @@ Tipo 是一个面向细菌功能类别识别的深度学习工具。程序基于
 | 2 | 普通微生物 |
 | 3 | 双角色菌 |
 
-当前软件版本为 **V0.0.1**。V0.0.0 预训练模型和 scaler 托管于
+当前软件版本为 **V1.0.0**。V0.0.0 预训练模型和 scaler 托管于
 [Zenodo（DOI: 10.5281/zenodo.21926671）](https://doi.org/10.5281/zenodo.21926671)，
 不直接存放在 GitHub 仓库中。
 
@@ -138,3 +138,18 @@ Zenodo 记录将资源许可标注为 GPL-3.0-or-later。
 - scaler 由 scikit-learn 1.6.1 保存，建议使用相同版本。
 - `main.py` 中仍保留部分历史实验和解释性分析代码，尚未全面重构。
 - 类别编号来源及其他待处理事项见 [ISSUES.md](ISSUES.md)。
+
+## 统一命令入口
+
+V1.0.0 新增了轻量的命令入口，不改变模型、k-mer 计算或预测语义：
+
+```bash
+python Tipo.py download
+python Tipo.py predict -i S111.fna -o resultdata/result.json
+python Tipo.py doctor
+```
+
+执行 `pip install -e .` 后，也可使用 `tipo download`、`tipo predict` 和
+`tipo doctor`。为兼容原先的大小写命令习惯，也会安装 `Tipo` 命令。原有的 `pre.py` 与
+`download_models.py` 命令仍保持可用。目录职责和本地模型目录规则见
+[docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md)。

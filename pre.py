@@ -81,10 +81,20 @@ def save_results(results, output_path):
 
 
 class Predictor:
-    def __init__(self):
+    def __init__(self, model_dir=None):
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model_path = os.path.join(MODEL_DIR, PT_NAME)
-        scaler_path = os.path.join(MODEL_DIR, SCALER_NAME)
+        self.model_dir = os.fspath(model_dir or MODEL_DIR)
+        model_path = os.path.join(self.model_dir, PT_NAME)
+        scaler_path = os.path.join(self.model_dir, SCALER_NAME)
+
+        missing_files = [path for path in (model_path, scaler_path) if not os.path.isfile(path)]
+        if missing_files:
+            missing_text = "\n".join(f"- {path}" for path in missing_files)
+            raise FileNotFoundError(
+                "未找到 Tipo 推理资源：\n"
+                f"{missing_text}\n"
+                "请运行 `tipo download`，或通过 --model-dir 指定模型目录。"
+            )
 
         self.model = DCiPatho().to(self.device)
         self.model.load_state_dict(torch.load(model_path, map_location=self.device))
@@ -157,18 +167,22 @@ class Predictor:
                     os.remove(temporary_file)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Tipo 本地四分类推理脚本")
     parser.add_argument("--input", "-i", required=True, help="输入 .fna 文件路径")
     parser.add_argument(
         "--output", "-o", default=None, help="输出路径，支持 .json 或 .csv"
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--model-dir", default=MODEL_DIR,
+        help="模型和 scaler 所在目录（默认：项目 result/ 目录）",
+    )
+    args = parser.parse_args(argv)
 
     if not os.path.isfile(args.input):
         raise FileNotFoundError(args.input)
 
-    predictor = Predictor()
+    predictor = Predictor(model_dir=args.model_dir)
     predictor.predict_from_fna(args.input, args.output)
 
 

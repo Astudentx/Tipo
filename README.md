@@ -13,7 +13,7 @@ assign the genome to one of four classes:
 | 2 | Ordinary microorganism |
 | 3 | Dual-role bacterium |
 
-The current software release is **V0.0.1**. The V0.0.0 pretrained model and scaler are hosted on
+The current software release is **V1.0.0**. The V0.0.0 pretrained model and scaler are hosted on
 [Zenodo (DOI: 10.5281/zenodo.21926671)](https://doi.org/10.5281/zenodo.21926671)
 and are intentionally excluded from the GitHub repository.
 
@@ -148,3 +148,20 @@ The Zenodo record identifies the resource license as GPL-3.0-or-later.
 - `main.py` retains historical experimental and interpretation functions that have not
   yet been fully refactored.
 - See [ISSUES.md](ISSUES.md) for label provenance and other tracked items.
+
+## Unified command interface
+
+V1.0.0 adds a lightweight command interface without changing the model, k-mer
+calculation, or prediction semantics:
+
+```bash
+python Tipo.py download
+python Tipo.py predict -i S111.fna -o resultdata/result.json
+python Tipo.py doctor
+```
+
+After `pip install -e .`, the same commands are available as `tipo download`,
+`tipo predict`, and `tipo doctor`. Existing `pre.py` and `download_models.py`
+commands remain supported; `Tipo` is also installed as a compatibility command.
+See [docs/PROJECT_LAYOUT.md](docs/PROJECT_LAYOUT.md)
+for the maintained layout and local-model rules.

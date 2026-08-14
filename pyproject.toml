@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tipo-genome-classifier"
+version = "1.0.0"
+description = "Four-class bacterial genome functional classifier"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Tipo contributors" }]
+dependencies = [
+  "joblib",
+  "numpy",
+  "pandas",
+  "scikit-learn==1.6.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tipo = "tipo.cli:main"
+Tipo = "tipo.cli:main"
+
+[tool.setuptools]
+packages = ["tipo", "BaseModel"]
+py-modules = ["cal", "cal_utils", "config", "download_models", "network", "pre", "tool", "trainer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+  "model: requires local Tipo model resources and PyTorch; never downloads them automatically",
+]

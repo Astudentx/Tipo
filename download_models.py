@@ -101,7 +101,7 @@ def download_file(name, metadata, output_dir, force=False):
         raise
 
 
-def main():
+def main(argv=None):
     project_dir = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(
         description=f"Download Tipo V0.0.0 resources from Zenodo ({ZENODO_DOI})"
@@ -114,7 +114,7 @@ def main():
     )
     parser.add_argument("--force", action="store_true", help="download existing files again")
     parser.add_argument("--list", action="store_true", help="list resources without downloading")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.list:
         print(f"Zenodo DOI: https://doi.org/{ZENODO_DOI}")

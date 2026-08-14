@@ -1,0 +1,1 @@
+"""Tipo model base classes."""
