@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments and editors
+.env
+.venv/
+venv/
+.idea/
+.vscode/
+.agents/
+.codex/
+
+# Tipo pretrained resources (download from Zenodo)
+result/*.pt
+result/*.pkl
+result/*.part
+
+# Training arrays and generated features
+data/*.npy
+data/*.csv
+data/*.fna
+data/*.part
+
+# Prediction and analysis outputs
+resultdata/
+shap_result/
+tsne/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
